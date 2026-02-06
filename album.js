@@ -1,5 +1,17 @@
 // Album page functionality
 
+// Helper function to escape HTML and prevent XSS
+function escapeHtml(unsafe) {
+    if (!unsafe) return '';
+    return unsafe
+        .toString()
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
 // Check if user is logged in
 function checkAuth() {
     const currentUser = localStorage.getItem('currentUser');
@@ -40,9 +52,9 @@ if (uploadForm) {
         // Get existing photos
         const photos = JSON.parse(localStorage.getItem('photos'));
         
-        // Add new photo
+        // Add new photo with unique ID
         const newPhoto = {
-            id: Date.now(),
+            id: Date.now() + Math.random(), // Prevent ID collisions
             title: title,
             description: description,
             url: url,
@@ -83,16 +95,45 @@ function displayPhotos() {
         
         const canDelete = currentUser && currentUser.email === photo.authorEmail;
         
-        card.innerHTML = `
-            <img src="${photo.url}" alt="${photo.title}" onerror="this.src='https://via.placeholder.com/300x200?text=Imagem+não+encontrada'">
-            <div class="photo-info">
-                <h3>${photo.title}</h3>
-                ${photo.description ? `<p>${photo.description}</p>` : ''}
-                <p class="photo-author">Por ${photo.author} em ${photo.date}</p>
-                ${canDelete ? `<button class="btn btn-delete" onclick="deletePhoto(${photo.id})">Excluir</button>` : ''}
-            </div>
-        `;
+        // Create image element
+        const img = document.createElement('img');
+        img.src = escapeHtml(photo.url);
+        img.alt = escapeHtml(photo.title);
+        img.onerror = function() { this.src = 'https://via.placeholder.com/300x200?text=Imagem+não+encontrada'; };
         
+        // Create photo info div
+        const photoInfo = document.createElement('div');
+        photoInfo.className = 'photo-info';
+        
+        // Create title
+        const h3 = document.createElement('h3');
+        h3.textContent = photo.title;
+        photoInfo.appendChild(h3);
+        
+        // Add description if exists
+        if (photo.description) {
+            const p = document.createElement('p');
+            p.textContent = photo.description;
+            photoInfo.appendChild(p);
+        }
+        
+        // Add author info
+        const authorP = document.createElement('p');
+        authorP.className = 'photo-author';
+        authorP.textContent = `Por ${photo.author} em ${photo.date}`;
+        photoInfo.appendChild(authorP);
+        
+        // Add delete button if user is the author
+        if (canDelete) {
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'btn btn-delete';
+            deleteBtn.textContent = 'Excluir';
+            deleteBtn.addEventListener('click', () => deletePhoto(photo.id));
+            photoInfo.appendChild(deleteBtn);
+        }
+        
+        card.appendChild(img);
+        card.appendChild(photoInfo);
         gallery.appendChild(card);
     });
 }

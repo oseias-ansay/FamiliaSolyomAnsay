@@ -1,5 +1,16 @@
 // Authentication functions for login and registration
 
+// Simple hash function for password (using Web Crypto API would be better for production)
+async function hashPassword(password) {
+    // For demo purposes, use a simple hash. In production, use bcrypt or similar
+    const encoder = new TextEncoder();
+    const data = encoder.encode(password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    return hashHex;
+}
+
 // Initialize users storage if not exists
 if (!localStorage.getItem('users')) {
     localStorage.setItem('users', JSON.stringify([]));
@@ -8,7 +19,7 @@ if (!localStorage.getItem('users')) {
 // Handle registration form
 const registerForm = document.getElementById('registerForm');
 if (registerForm) {
-    registerForm.addEventListener('submit', function(e) {
+    registerForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         
         const name = document.getElementById('registerName').value;
@@ -38,11 +49,14 @@ if (registerForm) {
             return;
         }
         
+        // Hash the password before storing
+        const hashedPassword = await hashPassword(password);
+        
         // Add new user
         users.push({
             name: name,
             email: email,
-            password: password // In a real app, this should be hashed!
+            password: hashedPassword
         });
         
         localStorage.setItem('users', JSON.stringify(users));
@@ -60,7 +74,7 @@ if (registerForm) {
 // Handle login form
 const loginForm = document.getElementById('loginForm');
 if (loginForm) {
-    loginForm.addEventListener('submit', function(e) {
+    loginForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         
         const email = document.getElementById('loginEmail').value;
@@ -72,12 +86,18 @@ if (loginForm) {
         // Get users from storage
         const users = JSON.parse(localStorage.getItem('users'));
         
+        // Hash the entered password
+        const hashedPassword = await hashPassword(password);
+        
         // Find user with matching credentials
-        const user = users.find(u => u.email === email && u.password === password);
+        const user = users.find(u => u.email === email && u.password === hashedPassword);
         
         if (user) {
-            // Store current user session
-            localStorage.setItem('currentUser', JSON.stringify(user));
+            // Store current user session (without password)
+            localStorage.setItem('currentUser', JSON.stringify({
+                name: user.name,
+                email: user.email
+            }));
             
             // Redirect to album page
             window.location.href = 'album.html';
