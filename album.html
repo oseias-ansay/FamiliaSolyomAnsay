@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álbum - Família Solyom Ansay</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Álbum da Família Solyom Ansay</h1>
+        <div class="user-info">
+            <span id="userName"></span>
+            <button onclick="logout()" class="btn btn-secondary">Sair</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="album-section">
+            <h2>Adicionar Fotos</h2>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="photoTitle">Título da Foto:</label>
+                    <input type="text" id="photoTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="photoDescription">Descrição:</label>
+                    <textarea id="photoDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="photoUrl">URL da Foto:</label>
+                    <input type="url" id="photoUrl" required placeholder="https://exemplo.com/foto.jpg">
+                </div>
+                <button type="submit" class="btn btn-primary">Adicionar Foto</button>
+            </form>
+        </div>
+        
+        <div class="album-section">
+            <h2>Galeria de Fotos da Família</h2>
+            <div id="photoGallery" class="photo-gallery">
+                <!-- Photos will be displayed here -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="album.js"></script>
+</body>
+</html>
