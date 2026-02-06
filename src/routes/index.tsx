@@ -1,24 +1,19 @@
-import React from "react";
-import { useContext } from "react";
-import { createNativeStackNavigator, NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { NavigationContainer } from "@react-navigation/native";
-
-import { AuthRoutes } from "./auth.routes";
-
-type AuthRoutes = {
-  signIn: undefined;
-  signUp: undefined;
-};
-
-export type AuthNavigatorRoutesProps = NativeStackNavigationProp<AuthRoutes>;
-
-const { Navigator, Screen } = createNativeStackNavigator<AuthRoutes>();
+import { NavigationContainer } from '@react-navigation/native';
+import { AuthRoutes } from './auth.routes';
+import { AppRoutes } from './app.routes';
+import { useAuth } from '../hooks/useAuth';
+import { Loading } from '../components/Loading';
 
 export function Routes() {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   return (
     <NavigationContainer>
-      <AuthRoutes />
+      {user ? <AppRoutes /> : <AuthRoutes />}
     </NavigationContainer>
   );
 }

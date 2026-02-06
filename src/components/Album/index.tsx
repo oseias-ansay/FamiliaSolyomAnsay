@@ -1,35 +1,35 @@
-import React from "react";
-import { FlatList, ListRenderItemInfo, ImageSourcePropType } from "react-native";
-import { Marcador } from "@components/Marcador";
-import { Container } from "./styles";
+import React from 'react';
+import { ScrollView } from 'react-native';
+import { Card, CardImage, CardContent, CardTitle } from './styles';
 
 type AlbumItem = {
   id: string;
   title: string;
-  imageSource: ImageSourcePropType;
+  imageSource?: any;
 };
 
-type Props = {
+type AlbumProps = {
   data: AlbumItem[];
-  onItemPress?: (item: AlbumItem) => void;
+  onItemPress: (item: AlbumItem) => void;
 };
 
-export function Album({ data, onItemPress }: Props) {
-  const renderItem = ({ item }: ListRenderItemInfo<AlbumItem>) => (
-    <Marcador 
-      title={item.title}
-      imageSource={item.imageSource}
-      onPress={() => onItemPress?.(item)}
-    />
-  );
-
+export function Album({ data, onItemPress }: AlbumProps) {
   return (
-    <Container
-      data={data}
-      keyExtractor={(item) => item.id}
-      renderItem={renderItem}
+    <ScrollView 
+      style={{ flex: 1, width: '100%' }}
+      contentContainerStyle={{ padding: 10 }}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ paddingBottom: 20 }}
-    />
+    >
+      {data.map((item) => (
+        <Card key={item.id} onPress={() => onItemPress(item)}>
+          {item.imageSource && (
+            <CardImage source={item.imageSource} resizeMode="cover" />
+          )}
+          <CardContent>
+            <CardTitle>{item.title}</CardTitle>
+          </CardContent>
+        </Card>
+      ))}
+    </ScrollView>
   );
 }

@@ -4,7 +4,7 @@ import { TextInput } from "react-native";
 export const Container = styled(TextInput)`
   width: 320px;
   height: 50px;
-  background-color: ${({ theme }) => theme.COLORS.SECUNDARIA};  
+  background-color: ${({ theme }) => theme.COLORS.BRANCO};  
   border-radius: 8px;
   padding: 10px;
   font-size: ${({ theme }) => theme.FONT_SIZE.LG}px;

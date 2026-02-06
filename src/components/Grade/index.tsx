@@ -3,7 +3,7 @@ import { Container } from "./styles";
 import { Cards } from "../Cards";
 
 import { useNavigation } from "@react-navigation/native";
-import { AppNavigatorRoutesProps } from "routes/app.routes";
+import { AppNavigatorRoutesProps } from "../../routes/app.routes";
 
 export function Grade() {
     const navigation = useNavigation<AppNavigatorRoutesProps>();
