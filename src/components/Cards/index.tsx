@@ -1,14 +1,28 @@
-import { Container,Title} from "./styles";
-import { TouchableOpacityProps } from 'react-native';
+import { TouchableOpacityProps, Image } from "react-native";
+import { Container, Overlay, Title } from "./styles";
 
 type Props = TouchableOpacityProps & {
-   title: string;
-};
+  title: string;
+  imageSource: any;
+}
 
-export function Cards({ title, ...rest }: Props) {
-    return (
-        <Container activeOpacity={0.8} {...rest} >
-          <Title>{title}</Title>
-        </Container>
-    );
+export function Cards({ title, imageSource, ...rest }: Props) {
+  return (
+    <Container {...rest}>
+      <Image 
+        source={imageSource}
+        style={{ 
+          position: 'absolute',
+          width: '100%', 
+          height: '100%',
+          top: 0,
+          left: 0
+        }}
+        resizeMode="cover"
+      />
+      <Overlay>
+        <Title>{title}</Title>
+      </Overlay>
+    </Container>
+  );
 }

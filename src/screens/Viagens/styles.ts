@@ -17,29 +17,30 @@ export const Overlay = styled.View`
 export const Container = styled.View`
   flex: 1;
   width: 100%;
-  align-items: center;
   padding-top: 20px;
+  padding-horizontal: 20px;
 `;
 
 /* Textos */
 export const Logo = styled.Text`
   color: ${({ theme }) => theme.COLORS.SECUNDARIA};
-  font-size: ${({  theme }) => theme.FONT_SIZE.XL}px;
+  font-size: ${({ theme }) => theme.FONT_SIZE.XL}px;
   font-family: ${({ theme }) => theme.FONT_FAMILY.BOLD};
   margin-top: 100px;
+  align-self: flex-start;
 `;
 
 export const Title = styled.Text`
-  color: ${({ theme }) => theme.COLORS.SECUNDARIA};
-  font-size: ${({  theme }) => theme.FONT_SIZE.XL}px;
+  color: ${({ theme }) => theme.COLORS.PRINCIPAL};
+  font-size: ${({ theme }) => theme.FONT_SIZE.XL}px;
   font-family: ${({ theme }) => theme.FONT_FAMILY.BOLD};
-  align-items: center;
-  margin-left: 10px; 
+  margin-left: 0px; 
   margin-bottom: 20px;
+  align-self: flex-start;
 `;
 
 export const Subtitle = styled.Text`
   color: ${({ theme }) => theme.COLORS.BRANCO};
-  font-size: ${({  theme }) => theme.FONT_SIZE.SM}px;
+  font-size: ${({ theme }) => theme.FONT_SIZE.SM}px;
   font-family: ${({ theme }) => theme.FONT_FAMILY.REGULAR};
 `;

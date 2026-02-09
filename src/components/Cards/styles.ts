@@ -2,17 +2,25 @@ import styled from 'styled-components/native';
 import { TouchableOpacity } from 'react-native';
 
 export const Container = styled(TouchableOpacity)`
-
-    height:300px;
-    width:300px;
-    margin-right:16px;
-    background-color:${({ theme }) =>theme.COLORS.BRANCO };
-    align-items: center;
-    justify-content: center; 
-    border-radius:8px; 
+    height: 200px;
+    width: 150px;
+    margin-right: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #ccc; /* ✅ Adicione isso para ver se o card aparece */
 `;
+
+export const Overlay = styled.View`
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 16px;
+`;
+
 export const Title = styled.Text`
-  font-size: ${({ theme }) => theme.FONT_SIZE.LG}px;
-  font-family: ${({ theme }) => theme.FONT_FAMILY.REGULAR};
-  color: ${({ theme }) => theme.COLORS.BRANCO};
+  color: #FFFFFF; /* ✅ Use cor fixa para testar */
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
 `;
