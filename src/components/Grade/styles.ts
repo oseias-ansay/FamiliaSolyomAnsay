@@ -16,7 +16,7 @@ export const Container = styled.View`
 
   flex: 1;
   justify-content: flex-start;
-  margin-top: 50px;
+  margin-top: -150px;
   margin-bottom: 20px;
 `;
 

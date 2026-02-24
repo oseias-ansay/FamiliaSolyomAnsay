@@ -6,7 +6,7 @@ const bgImage = require("../../assets/background.jpg");
 
 // Dados de exemplo para o álbum
 const ensaiosData = [
-  { id: "1", title: "Ensaio de Natal, 2025", imageSource: require("../../assets/background.jpg") },
+  { id: "1", title: "Ensaio de Natal, 2025", imageSource: require("../../assets/Ensaios.jpg") },
   { id: "2", title: "Oséias e Giselle em Florianópolis", imageSource: require("../../assets/background.jpg") },
   { id: "3", title: "Larissa e Louise infância", imageSource: require("../../assets/background.jpg") },
   { id: "4", title: "Rafael, cinco anos", imageSource: require("../../assets/background.jpg") },

@@ -3,7 +3,7 @@ import { Background, Overlay, Container, Title, Subtitle, Logo, Space } from "./
 import { Grade } from "../../components/Grade";
 import { Cards } from "../../components/Cards";
 
-const bgImage = require("../../assets/background.jpg");
+const bgImage = require("../../assets/FotoHome.jpg");
 
 export function Home() {
   return (
@@ -11,9 +11,8 @@ export function Home() {
       <Overlay>
 
         <Container> 
-    
-        <Logo>Book Família</Logo>
-        <Title>Família Solyom Ansay</Title>
+        <Space />
+        
         <Grade />
      
   

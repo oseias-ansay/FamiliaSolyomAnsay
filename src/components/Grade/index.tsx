@@ -11,23 +11,23 @@ export function Grade() {
         <Container> 
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                 <Cards 
-                    title="viagens" 
-                    imageSource={require('../../assets/viagens.jpg')}
+                    title="" 
+                    imageSource={require('../../assets//Ensaios.jpg')}
                     onPress={() => navigation.navigate('viagens')}
                 />
                 <Cards 
-                    title="ensaios" 
-                    imageSource={require('../../assets/ensaios.jpg')}
+                    title="" 
+                    imageSource={require('../../assets/FotoEventos.jpeg')}
                     onPress={() => navigation.navigate('ensaios')}
                 />
                 <Cards 
-                    title="eventos" 
-                    imageSource={require('../../assets/eventos.jpg')}
+                    title="" 
+                    imageSource={require('../../assets/FotoEnsaios.jpeg')}
                     onPress={() => navigation.navigate('eventos')}
                 />
                 <Cards 
-                    title="estudos" 
-                    imageSource={require('../../assets/estudos.jpg')}
+                    title="" 
+                    imageSource={require('../../assets/Ensaios.jpg')}
                     onPress={() => navigation.navigate('historias')}
                 />    
             </ScrollView>

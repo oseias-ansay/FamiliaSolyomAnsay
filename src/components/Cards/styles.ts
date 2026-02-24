@@ -2,8 +2,8 @@ import styled from 'styled-components/native';
 import { TouchableOpacity } from 'react-native';
 
 export const Container = styled(TouchableOpacity)`
-    height: 200px;
-    width: 150px;
+    height: 360px;
+    width: 300px;
     margin-right: 16px;
     border-radius: 8px;
     overflow: hidden;

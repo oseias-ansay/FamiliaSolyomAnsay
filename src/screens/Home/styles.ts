@@ -50,5 +50,5 @@ export const Subtitle = styled.Text`
 
 export const Space  = styled.View`
 flex:1;
-height:10px;
+height:5px;
 `;
