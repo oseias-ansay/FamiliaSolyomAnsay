@@ -6,16 +6,12 @@ const bgImage = require("../../assets/background.jpg");
 
 // Dados de exemplo para o álbum
 const ensaiosData = [
-  { id: "1", title: "Ensaio de Natal, 2025", imageSource: require("../../assets/Ensaios.jpg") },
-  { id: "2", title: "Oséias e Giselle em Florianópolis", imageSource: require("../../assets/background.jpg") },
-  { id: "3", title: "Larissa e Louise infância", imageSource: require("../../assets/background.jpg") },
-  { id: "4", title: "Rafael, cinco anos", imageSource: require("../../assets/background.jpg") },
-  { id: "5", title: "Ensaio Casal - João e Clara", imageSource: require("../../assets/background.jpg") },
-  { id: "6", title: "Ensaio 15 Anos - Júlia", imageSource: require("../../assets/background.jpg") },
-  { id: "7", title: "Ensaio Família - Páscoa 2025" },
-  { id: "8", title: "Ensaio Pet - Rex" },
-  { id: "9", title: "Ensaio Senior - Formatura" },
-  { id: "10", title: "Ensaio Smash the Cake" },
+  { id: "1", title: "Larissa", imageSource: require("@assets/Ensaios/EnsaiosLarissa.jpg") },
+  { id: "2", title: "Louise", imageSource: require("@assets/Ensaios/EnsaiosLouise.jpg") },
+  { id: "3", title: "Rafael", imageSource: require("@assets/Ensaios/EnsaiosRafael.jpg") },
+  { id: "4", title: "Lari, Lou e Nick", imageSource: require("@assets/Ensaios/LariLouNi.jpg") },
+  { id: "5", title: "Lari, Lou e amigos", imageSource: require("@assets/Ensaios/LariLouamigos.jpg") },
+ 
 ];
 
 export function Ensaios() {
@@ -28,8 +24,8 @@ export function Ensaios() {
     <Background source={bgImage} resizeMode="cover">
       <Overlay>
         <Container>
-          <Logo>Família Solyom Ansay</Logo>
-          <Title>Ensaios</Title>
+          <Logo>Ensaios</Logo>
+         
           
           <Album data={ensaiosData} onItemPress={handleItemPress} />
         </Container>

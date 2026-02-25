@@ -43,8 +43,7 @@ export function SignIn() {
     <Background source={bgImage} resizeMode="cover">
       <Overlay>
         <Container>
-          <Logo>Álbum de Família</Logo>
-          <Title>Familia Solyom Ansay</Title>
+          <Logo source={require("../../assets/Logo.png")} />
           <Subtitle>Faça seu login</Subtitle>
           <Espaco />
 

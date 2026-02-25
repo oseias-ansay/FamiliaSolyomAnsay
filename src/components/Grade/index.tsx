@@ -12,22 +12,22 @@ export function Grade() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                 <Cards 
                     title="" 
-                    imageSource={require('../../assets//Ensaios.jpg')}
+                    imageSource={require('@assets/FotoViagens.jpg')}
                     onPress={() => navigation.navigate('viagens')}
                 />
                 <Cards 
                     title="" 
-                    imageSource={require('../../assets/FotoEventos.jpeg')}
+                    imageSource={require('@assets/FotoEnsaios.jpeg')}
                     onPress={() => navigation.navigate('ensaios')}
                 />
                 <Cards 
                     title="" 
-                    imageSource={require('../../assets/FotoEnsaios.jpeg')}
+                    imageSource={require('@assets/FotoEventos.jpeg')}
                     onPress={() => navigation.navigate('eventos')}
                 />
                 <Cards 
                     title="" 
-                    imageSource={require('../../assets/Ensaios.jpg')}
+                    imageSource={require('@assets/Ensaios.jpg')}
                     onPress={() => navigation.navigate('historias')}
                 />    
             </ScrollView>

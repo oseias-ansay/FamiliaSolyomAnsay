@@ -6,16 +6,11 @@ import { Album } from "@components/Album";
 const bgImage = require("../../assets/background.jpg");
 
 const ensaiosData = [
-  { id: "1", title: "Ensaio de Natal, 2025", imageSource: require("../../assets/background.jpg") },
-  { id: "2", title: "Oséias e Giselle em Florianópolis", imageSource: require("../../assets/background.jpg") },
-  { id: "3", title: "Larissa e Louise infância", imageSource: require("../../assets/background.jpg") },
-  { id: "4", title: "Rafael, cinco anos", imageSource: require("../../assets/background.jpg") },
-  { id: "5", title: "Ensaio Casal - João e Clara", imageSource: require("../../assets/background.jpg") },
-  { id: "6", title: "Ensaio 15 Anos - Júlia", imageSource: require("../../assets/background.jpg") },
-  { id: "7", title: "Ensaio Família - Páscoa 2025" },
-  { id: "8", title: "Ensaio Pet - Rex" },
-  { id: "9", title: "Ensaio Senior - Formatura" },
-  { id: "10", title: "Ensaio Smash the Cake" },
+  { id: "1", title: "Palavra da Vida, 2014", imageSource: require("@assets/Eventos/PalavradaVida.jpg") },
+  { id: "2", title: "Bodas, Américo e Irany", imageSource: require("@assets/Eventos/Bodas.jpg") },
+  { id: "3", title: "Natal, Louise e Matheus", imageSource: require("@assets/Eventos/LouKana.jpg") },
+  { id: "4", title: "Aniversário Larissa, 2015", imageSource: require("@assets/Eventos/NiverLari.jpg") },
+
 ];
 
 export function Eventos() {
@@ -28,7 +23,7 @@ export function Eventos() {
     <Background source={bgImage} resizeMode="cover">
       <Overlay>
         <Container>
-          <Logo>Família Solyom Ansay</Logo>
+       
           <Title>Eventos</Title>
           
           <Album data={ensaiosData} onItemPress={handleItemPress} />

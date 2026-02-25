@@ -3,7 +3,7 @@ import { Background, Overlay, Container, Title, Subtitle, Logo, Space } from "./
 import { Grade } from "../../components/Grade";
 import { Cards } from "../../components/Cards";
 
-const bgImage = require("../../assets/FotoHome.jpg");
+const bgImage = require("@assets/FotoInicio.jpg");
 
 export function Home() {
   return (
